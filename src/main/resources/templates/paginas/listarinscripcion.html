@@ -1,0 +1,100 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{plantilla/plantilla}"
+>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>listarCursos</title>
+    <!-- Required Fremwork -->
+</head>
+
+<body>
+
+<div layout:fragment="espacioParaContenidoHTML">
+    <div class="pcoded-inner-content">
+        <div class="main-body">
+            <div class="page-wrapper">
+                <div class="page-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Inscripcion</h5>
+
+                                    <span> <a th:href="@{/nuevainscripcion}" class="btn"></a><i
+                                            class="bi bi-plus"></i></a></span>
+
+                                </div>
+                                <div class="card-block">
+                                    <table id="inscripcion" class="table table-striped nowrap" style="width:100%">
+                                        <thead>
+                                        <tr>
+                                            <th scope="col">Codigo</th>
+                                            <th scope="col">Fecha Inscripcion</th>
+                                            <th scope="col">Estudiante</th>
+                                            <th scope="col">Materia</th>
+                                            <th scope="col">Update</th>
+                                            <th scope="col">Delete</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        <tr th:each="inscripcion:${lista}">
+
+                                            <td th:text="${inscripcion.idInscripcion}"></td>
+                                            <td th:text="${inscripcion.fInscripcion}"></td>
+                                            <td th:text="${inscripcion.fkEstudiante != null && inscripcion.fkEstudiante.nombre != null && inscripcion.fkEstudiante.apellido != null
+                                                     ? inscripcion.fkEstudiante.nombre + ' ' + inscripcion.fkEstudiante.apellido
+                                                    : 'No especificado'}"></td>
+
+                                            <td th:text="${inscripcion.fkMateria != null && inscripcion.fkMateria.nombre != null ? inscripcion.fkMateria.nombre : 'No especificada'}"></td>
+
+                                            <td>
+                                                <a th:href="@{/editarinscripcion/{id}(id=${inscripcion.idInscripcion})}"
+                                                   class="btn">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                            </td>
+
+
+                                            <td>
+                                                <a th:href="@{/eliminarinscripcion/{id}(id=${inscripcion.idInscripcion})}"
+                                                   class="btn"
+                                                   onclick="return confirm('¿Está seguro de eliminar el registro?')">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                    <script>
+                                        new DataTable('#inscripcion', {
+                                        responsive: true
+                                    });
+
+                                    </script>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script th:src="@{/temas/assets/libs/jquery/dist/jquery.min.js}"></script>
+<script th:src="@{/temas/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/temas/assets/js/sidebarmenu.js}"></script>
+<script th:src="@{/temas/assets/js/app.min.js}"></script>
+<script th:src="@{/temas/assets/libs/simplebar/dist/simplebar.js}"></script>
+
+</body>
+
+</html>

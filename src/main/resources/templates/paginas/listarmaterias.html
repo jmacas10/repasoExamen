@@ -1,0 +1,97 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{plantilla/plantilla}"
+>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>listarCursos</title>
+</head>
+
+<body>
+
+<div layout:fragment="espacioParaContenidoHTML">
+ <div class="pcoded-inner-content">
+			<div class="main-body">
+				<div class="page-wrapper">
+					<div class="page-body">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="card">
+									<div class="card-header">
+										<h5>Materias</h5>
+
+                                        <span> <a th:href="@{/nuevamaterias}" class="btn"></a><i
+											class="bi bi-plus"></i></a></span>
+
+									</div>
+									<div class="card-block">
+										<table id="materia" class="table table-striped nowrap" style="width:100%">
+											<thead>
+												<tr>
+													<th scope="col">Codigo</th>
+													<th scope="col">Nombre</th>
+													<th scope="col">Descripcion</th>
+													<th scope="col">Curso</th>
+													<th scope="col">Update</th>
+													<th scope="col">Delete</th>
+												</tr>
+											</thead>
+											<tbody>
+
+												<tr th:each="materia:${lista}">
+													<td th:text="${materia.idMateria}"></td>
+													<td th:text="${materia.nombre}"></td>
+													<td th:text="${materia.descripcion}"></td>
+
+                                                    		<td
+														th:text="${materia.fkCurso != null && materia.fkCurso.nombre != null ? materia.fkCurso.nombre : 'No especificada'}"></td>
+
+													<td>
+
+														   <a th:href="@{/editarmaterias/{id}(id=${materia.idMateria})}" class="btn">
+            		 									<i class="bi bi-pencil"></i>
+          													</a></td>
+													<td>
+														 <a th:href="@{/eliminarmaterias/{id}(id=${materia.idMateria})}" class="btn" onclick="return confirm('¿Está seguro de eliminar el registro?')">
+            											<i class="bi bi-trash"></i>
+          												</a>
+														</td>
+												</tr>
+											</tbody>
+										</table>
+										<script>
+											new DataTable('#materia', {
+                                            responsive: true
+                                        });
+
+										</script>
+
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+
+
+
+          </div>
+
+
+  <script th:src="@{/temas/assets/libs/jquery/dist/jquery.min.js}"></script>
+  <script th:src="@{/temas/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js}"></script>
+  <script th:src="@{/temas/assets/js/sidebarmenu.js}"></script>
+  <script th:src="@{/temas/assets/js/app.min.js}"></script>
+  <script th:src="@{/temas/assets/libs/simplebar/dist/simplebar.js}"></script>
+
+</body>
+
+</html>
